@@ -5,24 +5,55 @@
 
 <p align="right"><strong>한국어</strong> / <a href="README.en.md">English</a></p>
 
-# DotasPlus — 위협 인텔리전스 분석 흐름
+# DotasPlus — 자산 맞춤형 위협정보 알림 서비스
 
-**Threat Intelligence · Python · IOC · Incident**  
+**Cyber Threat Intelligence · Asset Monitoring · Automated Telegram Alerts**  
 **확인된 개발·테스트 활동:** 2025.12–2026.09
 
-## 왜 만들었나
+## 프로젝트 소개
 
-위협 정보에서 이메일이나 도메인을 추출하는 것만으로는 **그 정보가 우리 자산과 어떤 관계인지** 판단하기 어렵습니다. DotasPlus는 **수집 원문 → IOC → 보호 자산 → Incident**가 추적 가능한지 확인하려고 만든 CTI 파이프라인 프로토타입입니다.
+보호할 도메인·IP·이메일 등을 등록하면, 수집된 위협정보에서 IOC(침해 지표) 후보를 추출하고 등록 자산과 관련된 사건을 선별하여 Incident로 기록하는 방어형 CTI 서비스입니다. Telegram 연동 시 새 Incident를 메신저 알림으로 전달하도록 구현했습니다.
 
-## 구현한 과정
+| 초기 DOTAS | DotasPlus |
+|---|---|
+| 공개 위협정보 수집 · IOC 추출 | 원문·출처·IOC 관계 보존 |
+| CSV 기록 · 중복 제거 | PostgreSQL 기반 Incident 관리 |
+| Telegram 경보 전송 | 보호 자산 매칭 후 선별 알림 |
+| Python 스크립트 | FastAPI · Celery · Redis · Docker Compose |
 
-1. **문서 수집과 정규화:** 로컬 HTML 등 입력 소스에서 IOC 후보 추출
-2. **자산 연관성 판단:** 등록된 보호 자산에 IOC를 연결하고 기록 중복 방지
-3. **결과 기록:** 원문 출처와 탐지 근거를 남기고 Incident 및 공통 Finding으로 출력
+[초기 DOTAS 공개 구현](https://github.com/rasasoe/DarkWeb_Alarm) · [개발자 프로필](https://github.com/rasasoe)
 
-**실제 확인:** 로컬 HTML·SQLite fixture 기반 테스트 9개 통과. 외부 Tor 소스나 PostgreSQL·Redis·Celery를 모두 연동한 실환경 종단 간 운영 성과를 주장하지 않습니다.
+## 주요 기능과 시연 흐름
 
-[초기 DOTAS 프로젝트](https://github.com/rasasoe/DarkWeb_Alarm) · [프로필](https://github.com/rasasoe)
+| 01 · 자산 등록 | 02 · 위협정보 분석 | 03 · 결과 전달 |
+|---|---|---|
+| Domain / IP / Email | IOC 정규화 및 자산 매칭 | Incident · Telegram |
+| FastAPI | Celery · PostgreSQL | Telegram Bot API |
+
+### Telegram 알림
+
+초기 DOTAS에서 구현한 메신저 알림 기능을 DotasPlus에서는 자산 연관 Incident와 연결했습니다. 다음은 [현재 알림 전송 코드](app/tasks.py)의 메시지 형식을 보여주는 **예시**이며 실제 수신 화면이 아닙니다.
+
+```text
+[DotasPlus] New CTI incident
+ID: 1
+Title: Indicator matched protected asset: Corporate Domain
+Severity: 4/5
+Source: osint
+```
+
+실제 수신 화면은 초기 DOTAS와 DotasPlus를 구분하여 보관하는 것을 원칙으로 합니다. 초기 프로젝트의 실제 Telegram 캡처 원본은 현재 공개 저장소에서 확인되지 않아 첨부하지 않았습니다.
+
+### 로컬 시연 재현
+
+1. 아래 빠른 시작에 따라 Docker Compose를 실행합니다. Telegram을 사용할 경우 `.env`에 `TELEGRAM_BOT_TOKEN`과 `TELEGRAM_CHAT_ID`를 설정하고 봇에 먼저 메시지를 보냅니다. 토큰은 저장소에 커밋하지 않습니다.
+2. Swagger UI에서 `example.com` 보호 자산과 `http://fixture/sample.html` Source를 등록합니다.
+3. 반환된 Source ID로 crawl을 요청하고 Incident 및 Finding 조회 결과를 확인합니다.
+4. Telegram 수신 여부와 중복 알림 방지를 확인합니다. 이미 처리된 동일 원문은 재수집 시 건너뛸 수 있습니다.
+
+[로컬 시연 입력 원문](fixtures/sample.html) · [파이프라인 구현](app/tasks.py) · [자산 매칭 코드](app/pipeline.py) · [테스트](tests/test_pipeline.py)
+
+**검증 기록:** 2026-09-16 로컬 HTML·SQLite fixture 기반 단위 테스트 9개 통과. 위 시연 절차는 현재 코드 기준으로 정리한 재현 방법이며, 별도의 실환경 Telegram 수신 테스트 완료를 의미하지 않습니다.
 
 ---
 
@@ -223,7 +254,7 @@ python -m unittest discover -s tests -v
 
 ## 현재 상태와 다음 단계
 
-- 현재: 로컬 fixture로 재현 가능한 CTI 파이프라인 프로토타입
+- 현재: 로컬 fixture 기반 검증이 완료된 CTI 파이프라인 프로토타입
 - 완료: ORM/API/task 계약 통일, IOC 영속화, 자산 매칭, Incident 중복 제거, 공통 Finding export
 - 다음: Alembic migration, Source별 parser plugin, 재시도·rate limit 정책, VSH/ASM Finding을 함께 읽는 별도 통합 뷰
 
