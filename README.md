@@ -23,6 +23,15 @@
 
 [초기 DOTAS 공개 구현](https://github.com/rasasoe/DarkWeb_Alarm) · [개발자 프로필](https://github.com/rasasoe)
 
+## 실제 동작 시연
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/d627117c-b599-4b57-834a-d9bb4155cfcd"><img src="https://github.com/user-attachments/assets/d627117c-b599-4b57-834a-d9bb4155cfcd" width="100%" alt="OSINT Alarm 공동 프로젝트 실제 동작 시연 GIF"></a>
+</p>
+<p align="center"><sub>초기 DOTAS와 연계된 OSINT_Alarm 공동 프로젝트의 실제 시연 · <a href="https://github.com/suhyeon514/OSINT_Alarm/blob/3d421d94364d1a362ec614b92e56794116a10d7b/README.md">원본 README</a> · <a href="https://github.com/suhyeon514/OSINT_Alarm/tree/rasasoe">김민건 작업 브랜치</a></sub></p>
+
+이 영상은 공동 프로젝트의 당시 구현 기록이며, 현재 DotasPlus 버전의 별도 종단 간 테스트 결과와 구분합니다.
+
 ## 주요 기능과 시연 흐름
 
 | 01 · 자산 등록 | 02 · 위협정보 분석 | 03 · 결과 전달 |
@@ -43,10 +52,6 @@ Source: osint
 ```
 
 실제 수신 화면은 초기 DOTAS와 DotasPlus를 구분하여 보관하는 것을 원칙으로 합니다. 초기 프로젝트의 실제 Telegram 캡처 원본은 현재 공개 저장소에서 확인되지 않아 첨부하지 않았습니다.
-
-### 팀 프로젝트 시연 자료
-
-공동 작업 저장소 [OSINT_Alarm](https://github.com/suhyeon514/OSINT_Alarm)에 별도의 [실제 동작 시연 자료](https://github.com/suhyeon514/OSINT_Alarm/blob/3d421d94364d1a362ec614b92e56794116a10d7b/README.md#실제-동작-영상)가 게시되어 있으며, [rasasoe 브랜치](https://github.com/suhyeon514/OSINT_Alarm/tree/rasasoe)에는 초기 DOTAS v1.3 구현이 보존되어 있습니다. 이 자료는 팀 프로젝트의 기록으로, 현재 DotasPlus 버전의 Telegram 수신 검증과는 구분합니다.
 
 ### 로컬 시연 재현
 
