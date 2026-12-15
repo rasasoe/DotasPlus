@@ -44,6 +44,10 @@ Source: osint
 
 실제 수신 화면은 초기 DOTAS와 DotasPlus를 구분하여 보관하는 것을 원칙으로 합니다. 초기 프로젝트의 실제 Telegram 캡처 원본은 현재 공개 저장소에서 확인되지 않아 첨부하지 않았습니다.
 
+### 팀 프로젝트 시연 자료
+
+공동 작업 저장소 [OSINT_Alarm](https://github.com/suhyeon514/OSINT_Alarm)에 별도의 [실제 동작 시연 자료](https://github.com/suhyeon514/OSINT_Alarm/blob/3d421d94364d1a362ec614b92e56794116a10d7b/README.md#실제-동작-영상)가 게시되어 있으며, [rasasoe 브랜치](https://github.com/suhyeon514/OSINT_Alarm/tree/rasasoe)에는 초기 DOTAS v1.3 구현이 보존되어 있습니다. 이 자료는 팀 프로젝트의 기록으로, 현재 DotasPlus 버전의 Telegram 수신 검증과는 구분합니다.
+
 ### 로컬 시연 재현
 
 1. 아래 빠른 시작에 따라 Docker Compose를 실행합니다. Telegram을 사용할 경우 `.env`에 `TELEGRAM_BOT_TOKEN`과 `TELEGRAM_CHAT_ID`를 설정하고 봇에 먼저 메시지를 보냅니다. 토큰은 저장소에 커밋하지 않습니다.
