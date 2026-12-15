@@ -5,24 +5,47 @@
 
 <p align="right"><a href="README.md">한국어</a> / <strong>English</strong></p>
 
-# DotasPlus — Threat Intelligence Pipeline
+# DotasPlus — Asset-aware Threat Intelligence Alerts
 
-**Python · IOC normalization · Asset matching · Incident tracking**  
+**Cyber Threat Intelligence · Asset Monitoring · Automated Telegram Alerts**  
 **Documented development/test activity:** December 2025–September 2026
 
-## Why build it?
+## Project overview
 
-Extracting an IOC is not enough: a useful security workflow must connect **a source document, an indicator, a protected asset and the resulting incident**. This prototype explores traceability rather than maximizing raw collection volume.
+Register protected domains, IP addresses or email addresses, extract indicators from collected threat documents, and turn asset-relevant matches into deduplicated incidents. When configured, Telegram delivers notifications for new incidents.
 
-## Implemented workflow
-
-1. **Acquire and normalize:** Parse a local source document and extract indicators
-2. **Relate to assets:** Match indicators to registered protected assets and suppress duplicates
-3. **Preserve evidence:** Record source context and output structured findings/incident references
-
-**Evidence:** Nine local HTML/SQLite fixture tests passed. End-to-end live external collection and a full PostgreSQL/Redis/Celery deployment have not been verified.
+| Earlier DOTAS | DotasPlus |
+|---|---|
+| Public-source collection and IOC extraction | Source, document and indicator provenance |
+| CSV records and duplicate suppression | PostgreSQL incident records |
+| Telegram alert delivery | Asset-aware incident notifications |
+| Python script | FastAPI, Celery, Redis and Docker Compose |
 
 [Earlier DOTAS work](https://github.com/rasasoe/DarkWeb_Alarm) · [Developer profile](https://github.com/rasasoe)
+
+## Demo workflow
+
+| Register assets | Analyze threat documents | Deliver results |
+|---|---|---|
+| Domain / IP / Email | Normalize and match indicators | Incident / Telegram |
+
+### Telegram notification
+
+The following is an **illustrative message** based on the [notification implementation](app/tasks.py), not a screenshot of a received alert.
+
+```text
+[DotasPlus] New CTI incident
+ID: 1
+Title: Indicator matched protected asset: Corporate Domain
+Severity: 4/5
+Source: osint
+```
+
+To reproduce the local demo, follow the [Korean quick start](README.md#빠른-시작), register `example.com` and the local fixture source, request a crawl, and inspect incidents and findings. To exercise Telegram delivery, configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the local environment; never commit credentials.
+
+[Demo input](fixtures/sample.html) · [Pipeline](app/tasks.py) · [Asset matching](app/pipeline.py) · [Tests](tests/test_pipeline.py)
+
+**Evidence:** Nine local HTML/SQLite fixture tests passed. The demo instructions are based on the implementation, not a claim that live Telegram delivery or the full Docker Compose stack has been verified.
 
 ---
 
@@ -35,6 +58,7 @@ flowchart LR
   IOC --> MATCH["Protected Asset Matching"]
   MATCH --> INCIDENT["Deduplicated Incident"]
   INCIDENT --> API["FastAPI / Finding Export"]
+  INCIDENT --> TG["Telegram (optional)"]
 ```
 
 ## Key components
