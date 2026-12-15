@@ -23,6 +23,15 @@ Register protected domains, IP addresses or email addresses, extract indicators 
 
 [Earlier DOTAS work](https://github.com/rasasoe/DarkWeb_Alarm) · [Developer profile](https://github.com/rasasoe)
 
+## Live demonstration — original team project
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/d627117c-b599-4b57-834a-d9bb4155cfcd"><img src="https://github.com/user-attachments/assets/d627117c-b599-4b57-834a-d9bb4155cfcd" width="100%" alt="Original OSINT Alarm team-project demonstration GIF"></a>
+</p>
+<p align="center"><sub>Original OSINT_Alarm team demonstration · <a href="https://github.com/suhyeon514/OSINT_Alarm/blob/3d421d94364d1a362ec614b92e56794116a10d7b/README.md">Source README</a> · <a href="https://github.com/suhyeon514/OSINT_Alarm/tree/rasasoe">rasasoe contribution branch</a></sub></p>
+
+This footage documents the related team project, not a separate end-to-end test of the current DotasPlus release.
+
 ## Demo workflow
 
 | Register assets | Analyze threat documents | Deliver results |
@@ -40,10 +49,6 @@ Title: Indicator matched protected asset: Corporate Domain
 Severity: 4/5
 Source: osint
 ```
-
-### Related team-project demo
-
-The shared [OSINT_Alarm repository](https://github.com/suhyeon514/OSINT_Alarm) contains a [published demo section](https://github.com/suhyeon514/OSINT_Alarm/blob/3d421d94364d1a362ec614b92e56794116a10d7b/README.md#실제-동작-영상), and its [rasasoe branch](https://github.com/suhyeon514/OSINT_Alarm/tree/rasasoe) preserves the earlier DOTAS v1.3 implementation. This is team-project evidence, not proof of live Telegram delivery in the current DotasPlus version.
 
 To reproduce the local demo, follow the [Korean quick start](README.md#빠른-시작), register `example.com` and the local fixture source, request a crawl, and inspect incidents and findings. To exercise Telegram delivery, configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the local environment; never commit credentials.
 
