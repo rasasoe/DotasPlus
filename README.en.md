@@ -41,6 +41,10 @@ Severity: 4/5
 Source: osint
 ```
 
+### Related team-project demo
+
+The shared [OSINT_Alarm repository](https://github.com/suhyeon514/OSINT_Alarm) contains a [published demo section](https://github.com/suhyeon514/OSINT_Alarm/blob/3d421d94364d1a362ec614b92e56794116a10d7b/README.md#실제-동작-영상), and its [rasasoe branch](https://github.com/suhyeon514/OSINT_Alarm/tree/rasasoe) preserves the earlier DOTAS v1.3 implementation. This is team-project evidence, not proof of live Telegram delivery in the current DotasPlus version.
+
 To reproduce the local demo, follow the [Korean quick start](README.md#빠른-시작), register `example.com` and the local fixture source, request a crawl, and inspect incidents and findings. To exercise Telegram delivery, configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the local environment; never commit credentials.
 
 [Demo input](fixtures/sample.html) · [Pipeline](app/tasks.py) · [Asset matching](app/pipeline.py) · [Tests](tests/test_pipeline.py)
